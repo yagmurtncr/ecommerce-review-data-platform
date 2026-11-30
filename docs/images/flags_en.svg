@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 242" width="1000" height="242" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="242" rx="16" fill="#ffffff" stroke="#e5e5e5"/>
+<text x="24" y="40" font-size="20" font-weight="700" fill="#191919">What the fake-review detector flags</text>
+<text x="24" y="66" font-size="14" fill="#666666">5,150 synthetic reviews (seed 42) · 366 suspicious in total (7.1%) · one review can match more than one rule</text>
+<text x="272" y="113" font-size="14" fill="#191919" text-anchor="end" font-weight="700">Stars do not match the text</text>
+<rect x="284" y="98" width="157.1" height="24" rx="4" fill="#257de0"/>
+<text x="449.1" y="115" font-size="14" fill="#191919" font-weight="700">68</text>
+<text x="272" y="153" font-size="14" fill="#191919" text-anchor="end" font-weight="700">Near-duplicate spam</text>
+<rect x="284" y="138" width="559.2" height="24" rx="4" fill="#257de0"/>
+<text x="851.2" y="155" font-size="14" fill="#191919" font-weight="700">242</text>
+<text x="272" y="193" font-size="14" fill="#191919" text-anchor="end" font-weight="700">Statistical outlier</text>
+<rect x="284" y="178" width="596.2" height="24" rx="4" fill="#257de0"/>
+<text x="888.2" y="195" font-size="14" fill="#191919" font-weight="700">258</text>
+<line x1="284" y1="92" x2="284" y2="212" stroke="#cccccc"/>
+</svg>
