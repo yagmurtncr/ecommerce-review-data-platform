@@ -1,4 +1,4 @@
-# 🛒 E-Commerce Review Intelligence Platform
+# 🛒 E-Commerce Review Intelligence Platform: turn thousands of product reviews into clean, trusted insights
 
 <p>
   <img src="https://github.com/yagmurtncr/ecommerce-review-data-platform/actions/workflows/ci.yml/badge.svg" alt="CI" />
@@ -22,9 +22,34 @@ This project began as a DistilBERT sentiment API and was **re-engineered into a 
 data-engineering platform** to demonstrate ingestion, lake modelling, orchestration,
 data quality and dimensional warehousing — not just model inference.
 
+**English** · [Türkçe](README.tr.md)
+
+## What is this?
+
+An online shop receives thousands of reviews. Somewhere in them are the answers to "are customers happy?", "what do they complain about?" and "which reviews are fake?". This project builds the whole system that gets those answers reliably: it collects reviews as files and as a live stream, cleans them step by step, blocks bad data with automatic checks, and then measures mood, groups reviews by topic and flags suspicious ones. The results land in a warehouse, an API and a dashboard.
+
+- **Batch and real time:** nightly loads with Airflow, plus live scoring of new reviews with Kafka and Spark.
+- **Data you can trust:** every run passes 6 quality checks before anything reaches the warehouse.
+- **Insight, not just storage:** sentiment, topics and fake-review detection on top of the data.
+- **Runs anywhere:** one `docker compose up` starts the full stack.
+
+![From raw reviews to clean, trusted insights](docs/images/how_it_works_en.svg)
+
+## 👀 Results you can reproduce
+
+These numbers come from running the infra-free parts on a clean checkout (`make seed`, `make dq`, `make anomalies`). The generator is seeded, so you get exactly the same data:
+
+- **Data quality:** 6 of 6 checks passed on 5,150 reviews.
+- **Fake-review detector:** 366 reviews (7.1%) flagged as suspicious, split by rule below.
+
+![What the fake-review detector flags](docs/images/flags_en.svg)
+
 ---
 
 ## 🏗️ Architecture
+
+<details>
+<summary>Detailed architecture</summary>
 
 ```mermaid
 flowchart LR
@@ -41,6 +66,8 @@ flowchart LR
     STAR --> APIA["FastAPI"] --> DASH["Streamlit"]
     ES --> APIA
 ```
+
+</details>
 
 Full write-up: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 
